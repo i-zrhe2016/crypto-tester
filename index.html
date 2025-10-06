@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cryptotester — BTCUSD 4h 复盘</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://unpkg.com" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="tb-left">
+        <span class="brand">cryptotester</span>
+        <span id="progressText" class="progress">未加载...</span>
+        <div id="loadBar" class="progressbar" title="加载进度">
+          <div id="loadBarInner" class="inner"></div>
+        </div>
+      </div>
+      <div class="tb-right">
+        <button id="drawBtn" class="btn" title="切换画线模式">✏️ 趋势线</button>
+        <button id="undoBtn" class="btn" title="撤销上一次绘制">撤销</button>
+        <button id="clearBtn" class="btn" title="清空所有绘制">清空</button>
+        <label class="control">
+          开始
+          <input id="startTime" type="datetime-local" step="3600" />
+        </label>
+        <label class="control">
+          结束
+          <input id="endTime" type="datetime-local" step="3600" />
+        </label>
+        <button id="loadBtn" class="btn">加载</button>
+        <button id="playBtn" class="btn">▶ 播放</button>
+        <button id="restartBtn" class="btn">⟲ 重开</button>
+        <label class="control">
+          速度
+          <select id="speedSelect">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="4">4x</option>
+            <option value="8">8x</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <section class="chart-wrap">
+      <div id="chart" class="chart"></div>
+      <canvas id="drawLayer" class="draw-layer"></canvas>
+    </section>
+
+    <!-- Lightweight Charts (MIT) -->
+    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="app.js"></script>
+  </body>
+  </html>

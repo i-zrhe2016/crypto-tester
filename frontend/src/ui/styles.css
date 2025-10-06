@@ -1,0 +1,31 @@
+:root {
+  --bg: #0e1116;
+  --panel: #151a21;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --brand: #16a34a;
+  --btn: #1f2833;
+  --btn-hover: #263242;
+  --toolbar-h: 52px;
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; color: var(--text); background: var(--bg); font: 14px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial; }
+
+.topbar { position: fixed; top: 0; left: 0; right: 0; height: var(--toolbar-h); display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid #1f2630; z-index: 10; }
+.tb-left, .tb-right { display: inline-flex; align-items: center; gap: 10px; }
+.brand { font-weight: 700; font-size: 18px; color: var(--brand); }
+.progress { color: var(--muted); font-size: 13px; }
+.progressbar { width: 220px; height: 6px; background: #233040; border-radius: 999px; overflow: hidden; }
+.progressbar .inner { height: 100%; width: 0%; background: var(--brand); transition: width 0.2s ease; }
+
+.btn { appearance: none; border: 1px solid #233040; background: var(--btn); color: var(--text); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+.btn:hover { background: var(--btn-hover); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.control { color: var(--muted); font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+select, input[type="datetime-local"] { background: var(--panel); color: var(--text); border: 1px solid #233040; padding: 6px 8px; border-radius: 6px; }
+
+.wrap { position: fixed; left: 0; right: 0; top: var(--toolbar-h); bottom: 0; background: var(--panel); }
+.chart { position: absolute; inset: 0; }
+.draw { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+
