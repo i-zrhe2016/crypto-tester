@@ -1,28 +1,38 @@
 # cryptotester
 
-网页端 BTCUSD 最近一年 4 小时 K 线的自动复盘小工具。
+网页端 BTCUSD 最近一年 4 小时 K 线的自动复盘与画线小工具。
 
 - 数据源：Bitfinex 公共 API（`tBTCUSD`，`4h`，最近一年）
-- 前端渲染：TradingView Lightweight Charts（MIT）
-- 功能：播放/暂停、重开、倍速（0.5x~8x）
+- 功能：自动回放、播放/暂停、重开、倍速（0.5x~8x）、指定开始/结束时间并预加载历史、进度条、趋势线绘制（两点落线，自动停止）
 
-## 使用方法
+## 技术栈
 
-1. 启动内置服务器（带 Bitfinex 代理，解决浏览器 CORS）：
+- 后端：FastAPI + Uvicorn（Python），`httpx` 代理上游数据
+- 前端：React 18 + Vite 5 + TypeScript 5
+- 图表：TradingView Lightweight Charts v4
+- 画线：叠加透明 Canvas，坐标与图表内容区对齐，自适应缩放/滚动
 
-   - Python 3: `python3 server.py 5173`
+## 运行
 
-2. 在浏览器打开 `http://localhost:5173`（或对应端口）。
+方式一：一体化运行（推荐）
+- 安装后端依赖：`python3 -m pip install -r backend/requirements.txt`
+- 启动：`uvicorn backend.main:app --host 0.0.0.0 --port 5174`
+- 访问：`http://localhost:5174`
 
-3. 页面加载后会自动开始播放最近一个月的 4h K 线。可使用顶部控件进行暂停/继续、重开、调整速度。
+方式二：前后端联调（开发）
+- 后端：`uvicorn backend.main:app --host 0.0.0.0 --port 5175`
+- 前端：
+  - `cd frontend && npm install`
+  - `npm run dev`，访问 `http://localhost:5173`，`/api` 自动代理到 `5175`
 
-> 若改用其他静态服务器，则需要自行提供 `/api/candles` → Bitfinex 的反向代理以避免 CORS。
+方式三：仅前端静态（不推荐）
+- 如果用其他静态服务器，需要自行提供 `/api/candles` → Bitfinex 的反向代理来避免 CORS。
 
-## 技术说明
+## 数据接口说明
 
-- K 线接口：`https://api-pub.bitfinex.com/v2/candles/trade:4h:tBTCUSD/hist?start=...&end=...&sort=1&limit=1000`
+- K 线接口：`https://api-pub.bitfinex.com/v2/candles/trade:4h:tBTCUSD/hist?start=...&end=...&sort=1&limit=...`
 - 数据结构（Bitfinex）：`[ MTS, OPEN, CLOSE, HIGH, LOW, VOLUME ]`
-- 映射到 Lightweight Charts 所需的 `{ time, open, high, low, close }`。
+- 前端映射为 Lightweight Charts 数据：`{ time, open, high, low, close }`
 
 ## 声明
 
